@@ -7,7 +7,8 @@ use GdImage;
 
 class Ico
 {
-    private $images = [];
+    private array $images = [];
+    private string $target_path;
 
     /**
      * Constructor - Create a new ICO generator.
@@ -56,7 +57,7 @@ class Ico
             $target_path = $info['dirname'].'/'.$info['filename'].'.ico';
         }
 
-        return $this->save($target_path);
+        $this->target_path = $target_path;
     }
 
     /**
@@ -108,18 +109,17 @@ class Ico
     }
 
     /**
-     * Write the ICO file data to a file path.
+     * Write the ICO file data to the target path.
      *
-     * @param  string $file Path to save the ICO file data into.
-     * @return bool   true on success and false on failure.
+     * @return bool true on success and false on failure.
      */
-    private function save(string $file): bool
+    public function save(): bool
     {
         if (false === ($data = $this->get_ico_data())) {
             return false;
         }
 
-        if (false === ($fh = fopen($file, 'w'))) {
+        if (false === ($fh = fopen($this->target_path, 'w'))) {
             return false;
         }
 
